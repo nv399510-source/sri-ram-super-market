@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sri Ram Super Market | Freshness Delivered</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .product-card-shadow {
+            box-shadow: 0 4px 20px -2px rgba(0, 107, 49, 0.08);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#71dc8b",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#fafaf4",
+                        "primary": "#006b31",
+                        "on-background": "#1a1c19",
+                        "tertiary-fixed": "#dfe4dc",
+                        "surface-container-high": "#e8e8e3",
+                        "secondary-fixed-dim": "#ffb68b",
+                        "on-primary": "#ffffff",
+                        "surface": "#fafaf4",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e3e3de",
+                        "on-primary-fixed": "#00210b",
+                        "inverse-surface": "#2f312e",
+                        "on-primary-container": "#f7fff3",
+                        "secondary": "#994700",
+                        "background": "#fafaf4",
+                        "on-secondary-container": "#592600",
+                        "surface-dim": "#dadad5",
+                        "inverse-primary": "#71dc8b",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#434843",
+                        "on-secondary-fixed-variant": "#753400",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "outline": "#6e7a6e",
+                        "surface-container-highest": "#e3e3de",
+                        "secondary-container": "#fb7800",
+                        "surface-container": "#eeeee9",
+                        "inverse-on-surface": "#f1f1ec",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#321200",
+                        "tertiary-container": "#707670",
+                        "on-primary-fixed-variant": "#005225",
+                        "on-surface": "#1a1c19",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#bdcabb",
+                        "secondary-fixed": "#ffdbc8",
+                        "on-surface-variant": "#3e4a3f",
+                        "surface-container-low": "#f4f4ee",
+                        "primary-container": "#038740",
+                        "tertiary": "#585d57",
+                        "surface-tint": "#006d33",
+                        "primary-fixed": "#8df9a5",
+                        "tertiary-fixed-dim": "#c3c8c1",
+                        "on-tertiary-container": "#f9fef6",
+                        "on-tertiary-fixed": "#181d18"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "24px",
+                        "margin-mobile": "16px",
+                        "base": "4px",
+                        "margin-desktop": "80px",
+                        "xs": "8px",
+                        "xl": "64px",
+                        "gutter": "16px",
+                        "sm": "16px",
+                        "lg": "40px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Be Vietnam Pro"],
+                        "label-md": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-20 md:pb-0">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md shadow-sm">
+<div class="flex items-center justify-between px-margin-mobile h-16 w-full max-w-screen-xl mx-auto md:px-margin-desktop">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary p-2 hover:bg-primary-container/10 transition-colors rounded-full md:hidden">menu</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary tracking-tight">Sri Ram Super Market</h1>
+</div>
+<!-- Desktop Search Bar -->
+<div class="hidden md:flex flex-1 max-w-xl mx-8 relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-3 pl-12 pr-4 focus:ring-2 focus:ring-primary text-body-md shadow-sm" placeholder="Search for milk, bread, etc." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="material-symbols-outlined text-primary p-2 hover:bg-primary-container/10 transition-colors rounded-full relative">
+                    shopping_cart
+                    <span class="absolute top-1 right-1 bg-secondary text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full font-bold">3</span>
+</button>
+<button class="hidden md:flex material-symbols-outlined text-primary p-2 hover:bg-primary-container/10 transition-colors rounded-full">person</button>
+</div>
+</div>
+</header>
+<main class="mt-16 pt-base">
+<!-- Search Bar (Mobile Only) -->
+<div class="md:hidden px-margin-mobile py-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-3 pl-12 pr-4 focus:ring-2 focus:ring-primary text-body-md shadow-sm" placeholder="Search for milk, bread, etc." type="text"/>
+</div>
+</div>
+<!-- Hero Section -->
+<section class="px-margin-mobile md:px-margin-desktop py-4">
+<div class="relative rounded-3xl overflow-hidden aspect-[16/9] md:aspect-[21/9] bg-primary-container flex items-center">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A professional high-resolution food photography shot of a rustic wooden table overflowing with vibrant organic fruits like mangoes, oranges, and apples. The lighting is soft and natural, emphasizing textures and freshness. The overall aesthetic is clean, premium, and healthy, utilizing a palette of deep greens and energetic oranges typical of a luxury organic market." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC5cSl3JeNRFamo-aqPu1ZgKRyVOuHl1EipNEzLxwqu1kBQH3yeoangGtqNAzMFHeW5Tg7s79Cm6EliJyJAB2o7XS5AYUZNVeFPax4Zdr5bn-pInJrQqwe6gocAAuJwGuoDc5ObO3EEkWbiZU76Guvp4tMqSVT92zexvFqnDB9nPO2FTfPqc1GbGe0-E6wyfv3rxaQBtLNrYeA3jCqVjZ3KPYolII4OWMEG_R3EDGQHoiQmyWlIcWqzn3DMrNqI-rP2RimZLtD_OGg')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-primary/80 to-transparent"></div>
+<div class="relative z-10 p-8 md:p-16 max-w-lg text-white">
+<span class="inline-block bg-secondary px-3 py-1 rounded-full text-label-md font-label-md mb-4 uppercase tracking-wider">Organic Special</span>
+<h2 class="font-headline-xl text-headline-xl mb-4 leading-tight">Fresh Harvest <br/> 20% OFF</h2>
+<p class="font-body-lg text-body-lg mb-8 opacity-90">Sourced directly from local farms. Pure, organic, and full of flavor.</p>
+<button class="bg-surface text-primary font-bold px-8 py-4 rounded-xl hover:scale-105 transition-transform active:scale-95 shadow-lg">Shop Now</button>
+</div>
+</div>
+</section>
+<!-- Categories Grid -->
+<section class="py-xl">
+<div class="px-margin-mobile md:px-margin-desktop mb-md flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">Shop by Category</h3>
+<a class="text-primary font-label-md hover:underline" href="#">View All</a>
+</div>
+<div class="px-margin-mobile md:px-margin-desktop flex gap-gutter overflow-x-auto hide-scrollbar pb-4">
+<!-- Category Cards -->
+<div class="flex-shrink-0 flex flex-col items-center gap-3 group cursor-pointer">
+<div class="w-20 h-20 md:w-28 md:h-28 bg-surface-container rounded-3xl flex items-center justify-center group-hover:bg-primary-container/20 transition-all">
+<span class="material-symbols-outlined text-4xl text-primary">nutrition</span>
+</div>
+<span class="font-label-md text-label-md">Fruits</span>
+</div>
+<div class="flex-shrink-0 flex flex-col items-center gap-3 group cursor-pointer">
+<div class="w-20 h-20 md:w-28 md:h-28 bg-surface-container rounded-3xl flex items-center justify-center group-hover:bg-primary-container/20 transition-all">
+<span class="material-symbols-outlined text-4xl text-primary">eco</span>
+</div>
+<span class="font-label-md text-label-md">Vegetables</span>
+</div>
+<div class="flex-shrink-0 flex flex-col items-center gap-3 group cursor-pointer">
+<div class="w-20 h-20 md:w-28 md:h-28 bg-surface-container rounded-3xl flex items-center justify-center group-hover:bg-primary-container/20 transition-all">
+<span class="material-symbols-outlined text-4xl text-primary">egg_alt</span>
+</div>
+<span class="font-label-md text-label-md">Dairy</span>
+</div>
+<div class="flex-shrink-0 flex flex-col items-center gap-3 group cursor-pointer">
+<div class="w-20 h-20 md:w-28 md:h-28 bg-surface-container rounded-3xl flex items-center justify-center group-hover:bg-primary-container/20 transition-all">
+<span class="material-symbols-outlined text-4xl text-primary">coffee</span>
+</div>
+<span class="font-label-md text-label-md">Beverages</span>
+</div>
+<div class="flex-shrink-0 flex flex-col items-center gap-3 group cursor-pointer">
+<div class="w-20 h-20 md:w-28 md:h-28 bg-surface-container rounded-3xl flex items-center justify-center group-hover:bg-primary-container/20 transition-all">
+<span class="material-symbols-outlined text-4xl text-primary">cookie</span>
+</div>
+<span class="font-label-md text-label-md">Snacks</span>
+</div>
+<div class="flex-shrink-0 flex flex-col items-center gap-3 group cursor-pointer">
+<div class="w-20 h-20 md:w-28 md:h-28 bg-surface-container rounded-3xl flex items-center justify-center group-hover:bg-primary-container/20 transition-all">
+<span class="material-symbols-outlined text-4xl text-primary">grocery</span>
+</div>
+<span class="font-label-md text-label-md">Grocery</span>
+</div>
+<div class="flex-shrink-0 flex flex-col items-center gap-3 group cursor-pointer">
+<div class="w-20 h-20 md:w-28 md:h-28 bg-surface-container rounded-3xl flex items-center justify-center group-hover:bg-primary-container/20 transition-all">
+<span class="material-symbols-outlined text-4xl text-primary">home_work</span>
+</div>
+<span class="font-label-md text-label-md">Household</span>
+</div>
+</div>
+</section>
+<!-- Featured Products -->
+<section class="py-xl bg-surface-container-low/30">
+<div class="px-margin-mobile md:px-margin-desktop mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Featured Products</h3>
+<p class="text-on-surface-variant font-body-md">Handpicked for your daily needs</p>
+</div>
+<div class="px-margin-mobile md:px-margin-desktop grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-gutter">
+<!-- Product Card 1 -->
+<div class="bg-white rounded-2xl overflow-hidden flex flex-col product-card-shadow group">
+<div class="relative aspect-square overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" data-alt="A clean, minimalist studio shot of a bunch of bright yellow premium bananas, perfectly ripe with a slight green tint at the tips. The background is a soft, warm off-white, creating a fresh and high-end organic produce feel. Soft shadows ground the fruit on a flat surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlwbmDHr21Z4knPPCCs37JO_zOvXl_8v41LLUo58ZgkZp8JY1XIkDDfjsl-Q5A49z2v-9BuiIOK8zLvYK4HTcsQk-50uUGi6yTuPHojEzkApBBXB5K8fsprRIYYwqGHtFAVeMUFu1yyaTS-4A6TDAfSQcbf33Gxj_3PUADf35MKp2YnG9omjrg1qgrWc2pkz1nWZIZQc4o4JhI9-WBV_qoRJXG_7N8jXicNJ5-3MQu_0pfvjd01SA3EXkGgF6rt7iQtsLl-s2GCKE"/>
+<div class="absolute top-2 left-2 bg-primary text-white text-[10px] px-2 py-1 rounded font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">drive_video</span> Fresh
+                        </div>
+</div>
+<div class="p-4 flex flex-col flex-1">
+<h4 class="font-label-md text-on-surface mb-1 truncate">Premium Bananas</h4>
+<div class="flex items-center gap-1 mb-2">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs text-on-surface-variant">4.8 (120)</span>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<span class="font-headline-md text-primary">₹50 <span class="text-xs text-on-surface-variant font-normal">/kg</span></span>
+<button class="bg-primary/10 text-primary w-10 h-10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="bg-white rounded-2xl overflow-hidden flex flex-col product-card-shadow group">
+<div class="relative aspect-square overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" data-alt="A premium glass bottle of farm-fresh whole milk standing elegantly against a soft green background. The lighting is crisp, highlighting the cold condensation on the glass. A sprig of mint nearby adds to the freshness aesthetic. Professional commercial product photography for a high-end grocery brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3jlrfoaYz31-zhqA_arA33uC3m4_gvLkmL12H3cRak2USfb52UcvaN7Jm5AsGmXqd8aZ89TdcL3UBcLIr_QWESXxEbjsFbVNm5gNjQzVYgf5qxH9bDPZ5TTr1ojgFtI_vAd0QFe6sBAI6jOB1KHOPIrTQbH1erc70Yxlp3OhmENDhnuxJAmss2Qc_UOH0MXw6pDZYyzgutpgjpUQj0Wm4EynyEUj_U905uxPAKeHqu6ri9o8FZFrt8LicN2jJukzfXAZ2QD0O2Rc"/>
+</div>
+<div class="p-4 flex flex-col flex-1">
+<h4 class="font-label-md text-on-surface mb-1 truncate">Farm Fresh Whole Milk</h4>
+<div class="flex items-center gap-1 mb-2">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs text-on-surface-variant">4.9 (240)</span>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<span class="font-headline-md text-primary">₹72 <span class="text-xs text-on-surface-variant font-normal">/L</span></span>
+<button class="bg-primary/10 text-primary w-10 h-10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="bg-white rounded-2xl overflow-hidden flex flex-col product-card-shadow group">
+<div class="relative aspect-square overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" data-alt="A top-down macro shot of a sourdough bread loaf with a crispy, golden-brown crust and artistic flour scoring. The lighting is warm and directional, accentuating the crunchy texture. Set on a clean marble surface to evoke a premium artisan bakery feel in a modern grocery setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjtJvrnJh-vrikQOoXCklNGA0cE5AhqpHQNGMmpylJRJPKHOYKG-DO7afTXR85nuhu3h-6yvm2u8OxLsW3GMUKK7K02KnsCC_u47jxiO2TzWp9PtqhkX6nt4KXNI2eUW37UYNt9cPiMKvGLWbZ47naIUJQBZaOdNEZ1spXFDZn0NAHtFtTytyPNhp2GFNK_AluQJFXFq9rSKcE5eO1lswqg_cyOGEFwJeZOrAwANaWscHmfvuKsitUP1oh4-doOBKeWkKtDQfWIMs"/>
+<div class="absolute top-2 right-2 bg-secondary text-white text-[10px] px-2 py-1 rounded font-bold">SALE</div>
+</div>
+<div class="p-4 flex flex-col flex-1">
+<h4 class="font-label-md text-on-surface mb-1 truncate">Artisan Sourdough</h4>
+<div class="flex items-center gap-1 mb-2">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs text-on-surface-variant">4.7 (85)</span>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<span class="font-headline-md text-primary">₹120 <span class="text-xs line-through text-on-surface-variant font-normal">₹150</span></span>
+<button class="bg-primary/10 text-primary w-10 h-10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="bg-white rounded-2xl overflow-hidden flex flex-col product-card-shadow group">
+<div class="relative aspect-square overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" data-alt="A vibrant arrangement of exotic red dragon fruit sliced open to reveal white flesh with black seeds. The background is a clean mint green, emphasizing the freshness of the tropical fruit. High-end food photography with sharp focus and professional lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCm8AtOoS8KcdLSNE9-8yFhwbXSU4Gx9Vvs9cHDzqd6drSey2OcTscIjEoykznVUGn-wB7q-440NpNTrKIrZGmEHU66r_AI8fBJyHAudgu23w-PEbvLcMgQBhD4K3QKk0ACPSggohbgPOxUpQy9T8l2D8epEWvcDfUqpKc1eC3RY-RtExxUAZwEFPGa2xFfz-rVtI6NAfLoUNvRGHquII75HOFjUlEGgbGjgp9L8W0rgxz_9gOmUXF-KWKXxl1PhxYojqho2yLTX-I"/>
+</div>
+<div class="p-4 flex flex-col flex-1">
+<h4 class="font-label-md text-on-surface mb-1 truncate">Dragon Fruit (Red)</h4>
+<div class="flex items-center gap-1 mb-2">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs text-on-surface-variant">4.9 (45)</span>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<span class="font-headline-md text-primary">₹85 <span class="text-xs text-on-surface-variant font-normal">/unit</span></span>
+<button class="bg-primary/10 text-primary w-10 h-10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="hidden lg:flex bg-white rounded-2xl overflow-hidden flex-col product-card-shadow group">
+<div class="relative aspect-square overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" data-alt="A minimalist studio photo of a burlap sack filled with high-quality Basmati rice. Long, slender white grains spill out onto a dark wooden surface. The background is softly blurred with warm lighting, suggesting tradition and premium quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBI7UGrlodHe2sievIDWU-kkD8TrRVW62fFap8jRTwTONQw5OrDOs0zbVbEHCUl-COzMuS44M9h7mV80dgyXOw0XXpu6vYPNfXDJzFKS9tZYPNoM2BrgZTGuszRkIhiFu2zPsIg2BEYFr9UQ6nD2gErjfqlW87Qn8laRwzUq24eCmpcfWMrlMFwNpi3L2jx8QzASYMApGoTNNOOFeoslnm0EZqmxWb_4JK9BdSrSsPl3ML3FKY76M--lBHdVeJ-2LT0JnFeg2f0Zc8"/>
+</div>
+<div class="p-4 flex flex-col flex-1">
+<h4 class="font-label-md text-on-surface mb-1 truncate">Super Basmati Rice</h4>
+<div class="flex items-center gap-1 mb-2">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs text-on-surface-variant">4.8 (310)</span>
+</div>
+<div class="mt-auto flex items-center justify-between">
+<span class="font-headline-md text-primary">₹145 <span class="text-xs text-on-surface-variant font-normal">/kg</span></span>
+<button class="bg-primary/10 text-primary w-10 h-10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Best Sellers Carousel -->
+<section class="py-xl">
+<div class="px-margin-mobile md:px-margin-desktop mb-md flex justify-between items-center">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Best Sellers</h3>
+<p class="text-on-surface-variant font-body-md">Highly rated by our community</p>
+</div>
+</div>
+<div class="px-margin-mobile md:px-margin-desktop flex gap-gutter overflow-x-auto hide-scrollbar pb-6">
+<!-- Best Seller Items -->
+<div class="flex-shrink-0 w-64 md:w-72 bg-surface-container rounded-3xl p-4 flex gap-4 items-center">
+<div class="w-20 h-20 bg-white rounded-2xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close up of a bag of gourmet medium-roast coffee beans with a few scattered beans. The scene is illuminated with warm morning light, emphasizing the rich brown color and oily texture of the beans. Professional kitchen aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAN_r-Roda0QRfCFrM3-DFg6DzoMN21T9Vs6ykACZRfBkQM7kzvSbAnb4Qf2ViiOWDxW4UYp9C1xrJ8CSEvJlPE1XdgKgRq1jdm83XP4YU-f5dCQNXNUzAybnLdDMwYnjK0NoPedoSoty6offyk1OnSAJSejxCe_TO14210Fi4RCyETtzB1FNkvhpNGhwPuBAu57xSp5GbLjllixd7dqqLz759ApS-Fovc_E_nFruX_gbkTmJG6oy9BT0JRnJGvNZ6ShgM6oHATzQ"/>
+</div>
+<div>
+<h5 class="font-label-md text-on-surface truncate">Gourmet Coffee</h5>
+<p class="text-primary font-bold">₹499</p>
+<div class="flex items-center gap-1 text-[10px] text-on-surface-variant">
+<span class="material-symbols-outlined text-xs text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+                            4.9
+                        </div>
+</div>
+</div>
+<div class="flex-shrink-0 w-64 md:w-72 bg-surface-container rounded-3xl p-4 flex gap-4 items-center">
+<div class="w-20 h-20 bg-white rounded-2xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A jar of pure golden honey with a wooden dipper resting beside it. A few wildflowers are in the soft-focus background, suggesting natural sourcing. High-end, clean product photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBUC5snfDpPQ8C6X_f6EI74jO6UWMy-J-M6aSUyLBwtiC8cgiRqY-ud4K1dkEEBWtLJ09RpoYGZaw_8ah5I3XJYtkvA9wvjiDrIqT_yy2MuvkjhkGXHyTXiyT5xDDXLmnO6xpSFMYEquwQ8X2bPMTfbsi1K-Kqv7SGqbUFLWERUXoUYrCLQ9_IFeCyYheHhMRbrW8-l2hLTC4ZSt5qV5MbQlGT4__WFh3jDxkQqyQHmXJMftO8HgSOVQ5PDe8i0Fo0NcmvqYq7N48"/>
+</div>
+<div>
+<h5 class="font-label-md text-on-surface truncate">Organic Honey</h5>
+<p class="text-primary font-bold">₹350</p>
+<div class="flex items-center gap-1 text-[10px] text-on-surface-variant">
+<span class="material-symbols-outlined text-xs text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+                            5.0
+                        </div>
+</div>
+</div>
+<div class="flex-shrink-0 w-64 md:w-72 bg-surface-container rounded-3xl p-4 flex gap-4 items-center">
+<div class="w-20 h-20 bg-white rounded-2xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A bunch of vibrant, dark purple organic grapes in a ceramic bowl. Water droplets are visible on the fruit, highlighting its freshness. Modern, minimalist organic food photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWZs-Hde97s69YWHTv-QaZUpuiH8TfE_lSag3Ioj8W6lc74l_jEcZG6RWX1PdPoP5A1b3hrZatlWK61xpt4zqQtD1EYVKebMNIqk6AlVXdAaZT0OglFgUYH4-f6jhbZTSPumpWXWVtxE-V4pBeYw4Kzs0p7d13E39j3jTMwqEBHrpY8doiR5R0H8eXuuAfukyDusVZUDudUiR0cWYrRcRiiuBM8vdlumU9rcMbTbPhoQIFyPNQ6FDGfXGfiRJBH8ikuhiwOr1gWf0"/>
+</div>
+<div>
+<h5 class="font-label-md text-on-surface truncate">Seedless Grapes</h5>
+<p class="text-primary font-bold">₹180</p>
+<div class="flex items-center gap-1 text-[10px] text-on-surface-variant">
+<span class="material-symbols-outlined text-xs text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+                            4.8
+                        </div>
+</div>
+</div>
+<div class="flex-shrink-0 w-64 md:w-72 bg-surface-container rounded-3xl p-4 flex gap-4 items-center">
+<div class="w-20 h-20 bg-white rounded-2xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A professional shot of premium cold-pressed extra virgin olive oil in a dark glass bottle with an elegant label. An olive branch rests alongside the bottle on a textured stone surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIt2xz0xVoRXYnfkqqi15Ekrsox2DguunJPNysvywbNtCAPkbG7VllKne4t2ToTf1IXXgthKDiaGlCYRT211UcCb6gdM_VloFcht_ZvqiuBCCNK36W5EBmdFaBqYg5mcae0Yve332-KM_oXppZGoFRM9trkWKkjj0k8zzHkZga7RtNQ0yxQoIyf_P9WxRLcbsgQ_3M-98hKKstIGUC6xzCyUM7OHVCB12xmTqHXAh2UT1Byh16chFa_DM92XbtUCv_wGVwYYvA1Uw"/>
+</div>
+<div>
+<h5 class="font-label-md text-on-surface truncate">Cold Pressed Oil</h5>
+<p class="text-primary font-bold">₹890</p>
+<div class="flex items-center gap-1 text-[10px] text-on-surface-variant">
+<span class="material-symbols-outlined text-xs text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+                            4.9
+                        </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Combo Offer Banner -->
+<section class="px-margin-mobile md:px-margin-desktop py-lg">
+<div class="bg-secondary text-white rounded-3xl p-8 md:p-12 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="relative z-10 text-center md:text-left">
+<h3 class="font-headline-lg text-headline-lg mb-2">Save More with Combo Offers!</h3>
+<p class="font-body-lg text-body-lg opacity-90 max-w-md">Get up to 40% discount on monthly breakfast and snack combos. Exclusive for prime members.</p>
+<button class="mt-8 bg-white text-secondary font-bold px-10 py-4 rounded-xl shadow-xl hover:bg-surface-container-high transition-colors">Explore Combos</button>
+</div>
+<div class="relative z-10 w-full max-w-xs aspect-square">
+<img class="w-full h-full object-contain" data-alt="A beautifully styled breakfast combo set including fresh milk, a bowl of cereal with berries, and artisan bread. Bright, energetic lighting with a white and orange palette that feels breakfast-themed and optimistic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGCPptAgIJpHHLkKR3PGZMTrGGlug2ypwfRbsZ6kUAUy5JeoTugeCPsDw1Nbv__tyUK4y1tz4G_L91PnxjPkoNbK3nH-Tcg6SUdg-8-lIih4Zc0Y806SPlqDhO_SME8hsjWDQ01t_WtWeGqZiPBMyk6FGb3AfYReJ5wIoBzQF_Glf3iQszCzADUHxk_w31sPsXAhwqghF30EPx3wUO4XR_xp1n-G_uO6wXbKkjR8l4hkzl18JFROJZDXAvwwHiCXxtfET1pXeNQ6E"/>
+</div>
+<!-- Abstract Design Elements -->
+<div class="absolute -right-20 -bottom-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+<div class="absolute -left-20 -top-20 w-64 h-64 bg-primary/20 rounded-full blur-3xl"></div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-surface-container-lowest w-full pt-lg pb-xl mt-xl border-t border-outline-variant">
+<div class="max-w-screen-xl mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="col-span-1 md:col-span-1">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Sri Ram Super Market</h2>
+<p class="text-on-surface-variant font-body-md mb-6">Your neighborhood grocery store, now delivering freshness to your doorstep every single day.</p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer">face_nod</span>
+<span class="material-symbols-outlined text-primary cursor-pointer">public</span>
+<span class="material-symbols-outlined text-primary cursor-pointer">chat</span>
+</div>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface mb-4 uppercase">Quick Links</h4>
+<ul class="space-y-3">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">About Us</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Store Locator</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface mb-4 uppercase">Categories</h4>
+<ul class="space-y-3">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Fruits &amp; Veggies</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Dairy &amp; Eggs</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Beverages</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Household Needs</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface mb-4 uppercase">Newsletter</h4>
+<p class="text-on-surface-variant font-body-md mb-4">Subscribe for weekly deals and fresh updates.</p>
+<div class="flex gap-2">
+<input class="bg-surface border-none rounded-lg px-4 py-2 w-full focus:ring-1 focus:ring-primary" placeholder="Email address" type="email"/>
+<button class="bg-primary text-white p-2 rounded-lg">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+<div class="max-w-screen-xl mx-auto px-margin-desktop mt-lg pt-md border-t border-outline-variant/30 text-center text-on-surface-variant text-label-md">
+            © 2024 Sri Ram Super Market. Delivering Freshness Daily.
+        </div>
+</footer>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 bg-surface/90 backdrop-blur-lg shadow-[0_-4px_12px_rgba(0,0,0,0.05)] rounded-t-xl h-20 flex justify-around items-center px-2 pb-2">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-sm font-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">category</span>
+<span class="text-label-sm font-label-sm">Categories</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="text-label-sm font-label-sm">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">shopping_basket</span>
+<span class="text-label-sm font-label-sm">Cart</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-sm font-label-sm">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions and dynamic states
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', function() {
+                this.classList.add('scale-95');
+            });
+            button.addEventListener('mouseup', function() {
+                this.classList.remove('scale-95');</script></body></html>

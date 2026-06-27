@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Checkout | Sri Ram Super Market</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#71dc8b",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#fafaf4",
+                    "primary": "#006b31",
+                    "on-background": "#1a1c19",
+                    "tertiary-fixed": "#dfe4dc",
+                    "surface-container-high": "#e8e8e3",
+                    "secondary-fixed-dim": "#ffb68b",
+                    "on-primary": "#ffffff",
+                    "surface": "#fafaf4",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#e3e3de",
+                    "on-primary-fixed": "#00210b",
+                    "inverse-surface": "#2f312e",
+                    "on-primary-container": "#f7fff3",
+                    "secondary": "#994700",
+                    "background": "#fafaf4",
+                    "on-secondary-container": "#592600",
+                    "surface-dim": "#dadad5",
+                    "inverse-primary": "#71dc8b",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#434843",
+                    "on-secondary-fixed-variant": "#753400",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "outline": "#6e7a6e",
+                    "surface-container-highest": "#e3e3de",
+                    "secondary-container": "#fb7800",
+                    "surface-container": "#eeeee9",
+                    "inverse-on-surface": "#f1f1ec",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed": "#321200",
+                    "tertiary-container": "#707670",
+                    "on-primary-fixed-variant": "#005225",
+                    "on-surface": "#1a1c19",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#bdcabb",
+                    "secondary-fixed": "#ffdbc8",
+                    "on-surface-variant": "#3e4a3f",
+                    "surface-container-low": "#f4f4ee",
+                    "primary-container": "#038740",
+                    "tertiary": "#585d57",
+                    "surface-tint": "#006d33",
+                    "primary-fixed": "#8df9a5",
+                    "tertiary-fixed-dim": "#c3c8c1",
+                    "on-tertiary-container": "#f9fef6",
+                    "on-tertiary-fixed": "#181d18"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "margin-mobile": "16px",
+                    "base": "4px",
+                    "margin-desktop": "80px",
+                    "xs": "8px",
+                    "xl": "64px",
+                    "gutter": "16px",
+                    "sm": "16px",
+                    "lg": "40px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Be Vietnam Pro"],
+                    "label-md": ["Be Vietnam Pro"],
+                    "body-lg": ["Be Vietnam Pro"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-md": ["Be Vietnam Pro"],
+                    "headline-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      body {
+        background-color: #fafaf4;
+        color: #1a1c19;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .checkout-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      @media (min-width: 1024px) {
+        .checkout-grid {
+          grid-template-columns: 1.6fr 1fr;
+        }
+      }
+      .step-connector {
+        position: relative;
+      }
+      .step-connector::after {
+        content: '';
+        position: absolute;
+        left: 20px;
+        top: 40px;
+        bottom: -24px;
+        width: 2px;
+        background: #bdcabb;
+      }
+      .step-connector:last-child::after {
+        display: none;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md shadow-sm">
+<div class="flex items-center justify-between px-margin-mobile md:px-margin-desktop h-16 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform duration-200 text-on-surface-variant">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-md md:text-headline-md font-bold text-primary">Checkout</h1>
+</div>
+<div class="flex items-center gap-2 text-primary font-bold">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="hidden md:block font-label-md text-label-md">Secure Transaction</span>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-margin-mobile md:px-margin-desktop max-w-screen-xl mx-auto">
+<div class="checkout-grid">
+<!-- LEFT COLUMN: Address & Payment -->
+<div class="space-y-8">
+<!-- Section 1: Delivery Address -->
+<section class="step-connector">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 shadow-sm">
+<span class="font-bold">1</span>
+</div>
+<div class="flex-1">
+<h2 class="font-headline-md text-headline-md mb-4">Delivery Address</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Home Address Card -->
+<label class="relative flex flex-col p-4 bg-surface-container-low border-2 border-primary rounded-xl cursor-pointer hover:bg-surface-container transition-all shadow-sm">
+<input checked="" class="hidden peer" name="address" type="radio"/>
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</div>
+<div class="w-5 h-5 rounded-full border-2 border-primary flex items-center justify-center">
+<div class="w-2.5 h-2.5 rounded-full bg-primary"></div>
+</div>
+</div>
+<p class="text-on-surface-variant font-label-sm text-label-sm leading-relaxed">
+                                        42, Green Woods Apartment, 3rd Floor, Sector 4, Bangalore, Karnataka - 560102
+                                    </p>
+<button class="mt-4 text-primary font-label-md text-label-md w-fit hover:underline">Edit</button>
+</label>
+<!-- Office Address Card -->
+<label class="relative flex flex-col p-4 bg-surface border-2 border-outline-variant rounded-xl cursor-pointer hover:bg-surface-container transition-all">
+<input class="hidden peer" name="address" type="radio"/>
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant">work</span>
+<span class="font-label-md text-label-md">Office</span>
+</div>
+<div class="w-5 h-5 rounded-full border-2 border-outline-variant"></div>
+</div>
+<p class="text-on-surface-variant font-label-sm text-label-sm leading-relaxed">
+                                        Tech Park One, Block B, Floor 12, Whitefield, Bangalore, Karnataka - 560066
+                                    </p>
+<button class="mt-4 text-primary font-label-md text-label-md w-fit hover:underline">Edit</button>
+</label>
+</div>
+<button class="mt-4 flex items-center gap-2 text-primary font-label-md text-label-md px-4 py-2 rounded-full border border-primary/20 hover:bg-primary-container/10 transition-colors">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                                Add New Address
+                            </button>
+</div>
+</div>
+</section>
+<!-- Section 2: Delivery Speed -->
+<section class="step-connector">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="font-bold">2</span>
+</div>
+<div class="flex-1">
+<h2 class="font-headline-md text-headline-md mb-4">Estimated Delivery</h2>
+<div class="bg-primary-container/10 rounded-xl p-4 flex items-center gap-4 border border-primary-fixed-dim/30">
+<span class="material-symbols-outlined text-primary text-[32px]">bolt</span>
+<div>
+<p class="font-bold text-primary">Express Delivery</p>
+<p class="text-on-surface-variant font-label-sm text-label-sm">Arriving in <span class="font-bold text-on-surface">25 - 40 minutes</span></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Payment Method -->
+<section class="step-connector">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="font-bold">3</span>
+</div>
+<div class="flex-1">
+<h2 class="font-headline-md text-headline-md mb-4">Payment Method</h2>
+<div class="space-y-3">
+<!-- UPI -->
+<div class="bg-surface rounded-xl border border-outline-variant overflow-hidden">
+<label class="flex items-center justify-between p-4 cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">qr_code_2</span>
+<span class="font-label-md text-label-md">UPI (PhonePe, Google Pay)</span>
+</div>
+<input checked="" class="w-5 h-5 text-primary focus:ring-primary" name="payment" type="radio"/>
+</label>
+<div class="px-12 pb-4 flex gap-4">
+<div class="flex flex-col items-center gap-1 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">account_balance_wallet</span>
+</div>
+<span class="text-[10px] font-bold">GPay</span>
+</div>
+<div class="flex flex-col items-center gap-1 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">payments</span>
+</div>
+<span class="text-[10px] font-bold">PhonePe</span>
+</div>
+</div>
+</div>
+<!-- Cards -->
+<label class="flex items-center justify-between p-4 bg-surface rounded-xl border border-outline-variant cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">credit_card</span>
+<span class="font-label-md text-label-md">Credit / Debit Card</span>
+</div>
+<input class="w-5 h-5 text-primary focus:ring-primary" name="payment" type="radio"/>
+</label>
+<!-- COD -->
+<label class="flex items-center justify-between p-4 bg-surface rounded-xl border border-outline-variant cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">payments</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md">Cash on Delivery (COD)</span>
+<span class="text-[10px] text-error">Extra ₹10 fee applies</span>
+</div>
+</div>
+<input class="w-5 h-5 text-primary focus:ring-primary" name="payment" type="radio"/>
+</label>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- RIGHT COLUMN: Order Summary (Sticky on Desktop) -->
+<div class="lg:sticky lg:top-24 h-fit">
+<div class="bg-surface-container-low rounded-2xl p-6 shadow-lg border border-outline-variant/30">
+<h3 class="font-headline-md text-headline-md mb-6">Order Summary</h3>
+<div class="space-y-4 mb-6">
+<!-- Summary Items -->
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-white shrink-0 border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A macro studio photograph of a bunch of bright green, dew-kissed organic spinach leaves against a clean white background. The lighting is soft and even, highlighting the fresh texture of the produce in a minimalist health-focused aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjZhErV0MDdboBjlwGPhamvSBWMAV5R4rXq4XHgInkL7rPL2vyU97jGduRDjOKqgVW77P2XGNKF7RgqjJW_bdRstNuMS0nmcFOwsC4WlSjHr5I3j5EGL_Mf4UbIbWdHBCcuqB70VYoxe4NglUtHFn9D1V4tq3iZfx0F-fKgvyQogIXC9HKBBUVX_QqRM61P8br6f9e6mkBuUbM1uzg3Hpl6bL3BmVm0PtFObvGFdDsSzTszdVIepT-Uv42W7XXfgnA62NGsHX9KII"/>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-label-md">Fresh Baby Spinach (250g)</p>
+<p class="text-on-surface-variant font-label-sm text-label-sm">Qty: 2 • ₹98.00</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-white shrink-0 border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Close-up shot of golden, sun-ripened Alphonso mangoes with vibrant orange skin, presented on a minimalist wooden tray. The lighting is warm and energetic, emphasizing the premium quality and freshness of the fruit within a modern supermarket brand context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3l9SNjzeWikywQ4zR5VoaN6qTK6UVQwB5a5OFyXQkOjnRJxHiEF-HcLpstjk-s0CiOGILeO7XYDrm52T1hg6HEQT8_4RwnbpQrHzjG7RBkBCxMCaWvRZc4nSipvi2FICTw6xoRVqT9aLVwWb0XVzyJRiZpfc60TYN_XhQZQ6YE_Ruy2T9fV_FUNPbaVyi1CUnsi6xTifzkCOi1z_5qcsYWxP5G7dYb-GcXTSbA3-AuCz02LvQEEQdGXAVm8VceIrJKGaUJXxVjhs"/>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-label-md">Premium Alphonso Mangoes</p>
+<p class="text-on-surface-variant font-label-sm text-label-sm">Qty: 1 kg • ₹350.00</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-white shrink-0 border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A clean product shot of a clear glass bottle of farm-fresh A2 milk with condensation droplets on the surface. The background is a soft, warm neutral tone, creating a trustworthy and organic feel for high-quality grocery essentials in a minimalist visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHRxNUGE0_8ChJ9fBcCGljb-PAok3gzhonnanZNbXYySXRA4t7lZnkOoAELZLi0z7iyfzh4QuibgHxUwZ5Cmx7OKcci_y0s-0SjKokmeHTMrotAHAxbEpJQxPwsRczDiL4lzLQe-v8UWKGUxzGGg-PkFGLDrBY7oMHi4zkxJvDJQpfIuHDbvIteRSY3aj2jjAr2PA8-oHw2hneewpQ85sT3hLZderxPUJXMH1mA9mM5Q0aFjVc7Ies4K8mm1k1ukFzH4J_Fl7rfsg"/>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-label-md">A2 Farm Fresh Milk (1L)</p>
+<p class="text-on-surface-variant font-label-sm text-label-sm">Qty: 2 • ₹160.00</p>
+</div>
+</div>
+</div>
+<div class="space-y-3 pt-6 border-t border-outline-variant">
+<div class="flex justify-between font-label-md text-label-md">
+<span class="text-on-surface-variant">Item Total</span>
+<span>₹608.00</span>
+</div>
+<div class="flex justify-between font-label-md text-label-md">
+<span class="text-on-surface-variant">Delivery Fee</span>
+<div class="flex gap-2">
+<span class="line-through text-outline">₹40</span>
+<span class="text-primary">FREE</span>
+</div>
+</div>
+<div class="flex justify-between font-label-md text-label-md">
+<span class="text-on-surface-variant">Discount (FRESH20)</span>
+<span class="text-secondary">-₹40.00</span>
+</div>
+<div class="flex justify-between font-headline-md text-headline-md pt-4 mt-2 border-t border-dashed border-outline-variant">
+<span>Total Amount</span>
+<span class="text-primary font-bold">₹568.00</span>
+</div>
+</div>
+<div class="mt-8 space-y-4">
+<button class="w-full h-14 bg-primary text-on-primary rounded-full font-bold text-body-lg flex items-center justify-center gap-2 hover:brightness-110 active:scale-95 transition-all shadow-lg">
+                            Place Order
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<div class="flex flex-col items-center gap-2">
+<div class="flex items-center gap-2 text-on-surface-variant opacity-70">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="text-[12px] font-medium">100% Safe and Secure Payments</span>
+</div>
+<div class="flex gap-4 opacity-40 grayscale scale-75">
+<span class="material-symbols-outlined">shield</span>
+<span class="material-symbols-outlined">lock</span>
+<span class="material-symbols-outlined">credit_card</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Express Badge for Mobile (Floating) -->
+<div class="md:hidden mt-6 bg-secondary-container/10 p-4 rounded-xl border border-secondary/20 flex items-center justify-center gap-3">
+<span class="material-symbols-outlined text-secondary">local_shipping</span>
+<p class="font-label-sm text-label-sm text-on-secondary-container">Guaranteed delivery by <span class="font-bold">6:30 PM Today</span></p>
+</div>
+</div>
+</div>
+</main>
+<!-- Simple Minimal Footer -->
+<footer class="bg-surface-container-highest w-full pt-lg pb-xl mt-12 border-t border-outline-variant">
+<div class="max-w-screen-xl mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="col-span-1 md:col-span-2">
+<h4 class="font-headline-md text-headline-md text-primary font-bold mb-4">Sri Ram Super Market</h4>
+<p class="text-on-surface-variant font-label-md text-label-md mb-6 max-w-sm">
+                    Delivering fresh groceries, daily essentials, and local favorites directly to your doorstep with love and care since 1998.
+                </p>
+</div>
+<div class="space-y-3">
+<h5 class="font-label-md text-label-md uppercase tracking-wider text-outline">Information</h5>
+<ul class="space-y-2">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">About Us</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Store Locator</a></li>
+</ul>
+</div>
+<div class="space-y-3">
+<h5 class="font-label-md text-label-md uppercase tracking-wider text-outline">Support</h5>
+<ul class="space-y-2">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Terms of Service</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-screen-xl mx-auto px-margin-mobile md:px-margin-desktop mt-12 pt-8 border-t border-outline-variant/30 text-center md:text-left">
+<p class="text-on-surface-variant font-label-md text-label-md">© 2024 Sri Ram Super Market. Delivering Freshness Daily.</p>
+</div>
+</footer>
+<script>
+        // Micro-interactions for address selection
+        const addressLabels = document.querySelectorAll('input[name="address"]');
+        addressLabels.forEach(input => {
+            input.addEventListener('change', (e) => {
+                // Reset all
+                document.querySelectorAll('input[name="address"]').forEach(other => {
+                    const parent = other.closest('label');
+                    parent.classList.remove('border-primary', 'bg-surface-container-low');
+                    parent.classList.add('border-outline-variant', 'bg-surface');
+                    parent.querySelector('.w-5.h-5').innerHTML = '';
+                    parent.querySelector('.w-5.h-5').classList.remove('border-primary');
+                    parent.querySelector('.w-5.h-5').classList.add('border-outline-variant');
+                });
+                
+                // Set active
+                const activeParent = e.target.closest('label');
+                activeParent.classList.remove('border-outline-variant', 'bg-surface');
+                activeParent.classList.add('border-primary', 'bg-surface-container-low');
+                const radioDisplay = activeParent.querySelector('.w-5.h-5');
+                radioDisplay.innerHTML = '<div class="w-2.5 h-2.5 rounded-full bg-primary"></div>';
+                radioDisplay.classList.add('border-primary');
+                radioDisplay.classList.remove('border-outline-variant');
+            });
+        });
+
+        // Toggle micro-states for payment
+        const paymentInputs = document.querySelectorAll('input[name="payment"]');
+        paymentInputs.forEach(input => {
+            input.addEventListener('change', (e) => {
+                // Reset styling for all wrappers could go here
+            });
+        });
+    </script>
+</body></html>

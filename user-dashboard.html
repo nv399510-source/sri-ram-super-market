@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sri Ram Super Market - My Account</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed-dim": "#71dc8b",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-bright": "#fafaf4",
+                      "primary": "#006b31",
+                      "on-background": "#1a1c19",
+                      "tertiary-fixed": "#dfe4dc",
+                      "surface-container-high": "#e8e8e3",
+                      "secondary-fixed-dim": "#ffb68b",
+                      "on-primary": "#ffffff",
+                      "surface": "#fafaf4",
+                      "on-error": "#ffffff",
+                      "surface-variant": "#e3e3de",
+                      "on-primary-fixed": "#00210b",
+                      "inverse-surface": "#2f312e",
+                      "on-primary-container": "#f7fff3",
+                      "secondary": "#994700",
+                      "background": "#fafaf4",
+                      "on-secondary-container": "#592600",
+                      "surface-dim": "#dadad5",
+                      "inverse-primary": "#71dc8b",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#434843",
+                      "on-secondary-fixed-variant": "#753400",
+                      "on-tertiary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "outline": "#6e7a6e",
+                      "surface-container-highest": "#e3e3de",
+                      "secondary-container": "#fb7800",
+                      "surface-container": "#eeeee9",
+                      "inverse-on-surface": "#f1f1ec",
+                      "error": "#ba1a1a",
+                      "on-secondary-fixed": "#321200",
+                      "tertiary-container": "#707670",
+                      "on-primary-fixed-variant": "#005225",
+                      "on-surface": "#1a1c19",
+                      "on-error-container": "#93000a",
+                      "outline-variant": "#bdcabb",
+                      "secondary-fixed": "#ffdbc8",
+                      "on-surface-variant": "#3e4a3f",
+                      "surface-container-low": "#f4f4ee",
+                      "primary-container": "#038740",
+                      "tertiary": "#585d57",
+                      "surface-tint": "#006d33",
+                      "primary-fixed": "#8df9a5",
+                      "tertiary-fixed-dim": "#c3c8c1",
+                      "on-tertiary-container": "#f9fef6",
+                      "on-tertiary-fixed": "#181d18"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "md": "24px",
+                      "margin-mobile": "16px",
+                      "base": "4px",
+                      "margin-desktop": "80px",
+                      "xs": "8px",
+                      "xl": "64px",
+                      "gutter": "16px",
+                      "sm": "16px",
+                      "lg": "40px"
+              },
+              "fontFamily": {
+                      "label-sm": ["Be Vietnam Pro"],
+                      "label-md": ["Be Vietnam Pro"],
+                      "body-lg": ["Be Vietnam Pro"],
+                      "headline-xl": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "body-md": ["Be Vietnam Pro"],
+                      "headline-lg": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md antialiased mb-20 md:mb-0">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md shadow-sm">
+<div class="flex items-center justify-between px-margin-mobile h-16 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-primary-container/10 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">Sri Ram Super Market</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-primary-container/10 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-primary">shopping_cart</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pt-20 pb-12 max-w-screen-xl mx-auto px-margin-mobile md:px-margin-desktop">
+<!-- Dashboard Layout Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Sidebar: Profile & Navigation (Desktop) -->
+<aside class="hidden lg:block lg:col-span-3">
+<div class="bg-surface-container-low rounded-xl p-4 sticky top-24 shadow-xl space-y-6">
+<!-- Profile Header -->
+<div class="flex flex-col items-start gap-3 border-b border-outline-variant pb-6">
+<div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center text-white text-2xl font-bold">
+                            SK
+                        </div>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Saurabh Kumar</h2>
+<span class="inline-flex items-center gap-1 text-secondary font-semibold text-label-md">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">stars</span>
+                                Gold Member
+                            </span>
+</div>
+</div>
+<!-- Sidebar Nav -->
+<nav class="space-y-1">
+<a class="flex items-center gap-3 p-3 bg-secondary-container text-on-secondary-container font-semibold rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-body-md">Profile</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-body-md">My Orders</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-body-md">Wishlist</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-body-md">Wallet</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">location_on</span>
+<span class="font-body-md">Addresses</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-body-md">Payments</span>
+</a>
+<div class="pt-4 mt-4 border-t border-outline-variant">
+<a class="flex items-center gap-3 p-3 text-error hover:bg-error-container/20 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-md">Logout</span>
+</a>
+</div>
+</nav>
+</div>
+</aside>
+<!-- Main Content Area -->
+<section class="lg:col-span-9 space-y-gutter">
+<!-- Profile Mobile Banner (Hidden on Desktop) -->
+<div class="lg:hidden flex items-center gap-4 p-4 bg-surface-container-high rounded-xl shadow-sm">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-white text-xl font-bold">
+                        SK
+                    </div>
+<div class="flex-1">
+<h2 class="font-headline-md text-headline-md">Saurabh Kumar</h2>
+<div class="flex gap-2">
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded text-label-sm">Gold Member</span>
+</div>
+</div>
+</div>
+<!-- Bento Grid: Wallet & Membership -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Wallet Card -->
+<div class="bg-primary text-on-primary rounded-xl p-6 shadow-lg relative overflow-hidden group">
+<div class="relative z-10 space-y-4">
+<div class="flex justify-between items-start">
+<span class="font-label-md opacity-90 uppercase tracking-wider">Wallet Balance</span>
+<span class="material-symbols-outlined text-3xl opacity-50">account_balance_wallet</span>
+</div>
+<div class="font-headline-xl text-headline-xl">₹4,250.50</div>
+<div class="flex justify-between items-center pt-2">
+<div class="bg-white/20 backdrop-blur px-3 py-1 rounded-full text-label-sm">
+                                    842 Sri Ram Points
+                                </div>
+<button class="bg-white text-primary px-4 py-2 rounded-full font-bold text-label-md active:scale-95 transition-transform">
+                                    Top Up
+                                </button>
+</div>
+</div>
+<div class="absolute -right-12 -bottom-12 w-48 h-48 bg-white/10 rounded-full blur-2xl group-hover:bg-white/20 transition-all"></div>
+</div>
+<!-- Membership Promo -->
+<div class="bg-surface-container-highest border border-outline-variant rounded-xl p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">eco</span>
+<h3 class="font-headline-md text-headline-md">Membership Rewards</h3>
+</div>
+<p class="text-on-surface-variant text-body-md">You've saved ₹1,200 this month with your Gold Member benefits.</p>
+</div>
+<div class="mt-4 bg-surface rounded-lg p-3 border border-outline-variant">
+<div class="flex justify-between text-label-sm mb-1">
+<span>Progress to Platinum</span>
+<span>75%</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-2">
+<div class="bg-secondary h-2 rounded-full" style="width: 75%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Orders Section -->
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md">My Orders</h3>
+<a class="text-primary font-bold text-label-md hover:underline" href="#">View All</a>
+</div>
+<div class="space-y-3">
+<!-- Order Item 1 -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface rounded-lg flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+</div>
+<div>
+<h4 class="font-label-md text-on-surface">Order #SR-88291</h4>
+<p class="text-label-sm text-on-surface-variant">Placed on Oct 24, 2023 • 8 Items</p>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-6">
+<div class="text-right">
+<div class="font-bold text-on-surface">₹2,499.00</div>
+<span class="inline-flex items-center gap-1 text-secondary font-bold text-label-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                                        In Transit
+                                    </span>
+</div>
+<button class="p-2 rounded-full border border-outline-variant text-on-surface-variant hover:bg-surface-variant">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Order Item 2 -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface rounded-lg flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<h4 class="font-label-md text-on-surface">Order #SR-87110</h4>
+<p class="text-label-sm text-on-surface-variant">Placed on Oct 18, 2023 • 14 Items</p>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-6">
+<div class="text-right">
+<div class="font-bold text-on-surface">₹4,120.50</div>
+<span class="inline-flex items-center gap-1 text-primary font-bold text-label-sm">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                                        Delivered
+                                    </span>
+</div>
+<button class="p-2 rounded-full border border-outline-variant text-on-surface-variant hover:bg-surface-variant">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Wishlist Horizontal Scroll (Mobile) / Grid (Desktop) -->
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md">My Wishlist</h3>
+<a class="text-primary font-bold text-label-md hover:underline" href="#">Manage</a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<!-- Product Card 1 -->
+<div class="bg-surface border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="aspect-square relative group">
+<img class="w-full h-full object-cover" data-alt="Close-up of vibrant organic Alphonso mangoes in a premium wicker basket, warm golden lighting, fresh condensation droplets, high-end commercial grocery photography style, Sri Ram Super Market branding aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC51MLQ3xruhQnazfz85jnzOOfGJqK8aIpbIvSuiv4SXm-MlRdy9CUH8Gazp8OlvF6vwyptgxt_iGSoxFtURamLVZ1neDwEKufvau7ljNyO2T26VEtXnk1NHzlNAKLX66xfda-vKLoxWT2wKJzVDlGF6XGdoYOZEXbrAhSiGqlDFlgzwEf7U9-H1icuCGpsKLBNXJGe06IQi5sWGpnUGWi1Wd4-4kEbXvPjzpjXIjHfl7S15H4hhalMXs6nKx0Tq2koXvwIYNvZvPU"/>
+<button class="absolute top-2 right-2 p-1.5 bg-white/80 backdrop-blur rounded-full text-error">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<div class="p-3">
+<h5 class="text-label-md text-on-surface truncate">Premium Alphonso Mango</h5>
+<div class="flex items-center justify-between mt-2">
+<span class="font-bold text-primary">₹599.00</span>
+<button class="bg-primary-container/10 text-primary p-1 rounded-lg">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="bg-surface border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="aspect-square relative group">
+<img class="w-full h-full object-cover" data-alt="Artisanal glass bottles of organic cold-pressed almond milk on a minimalist marble kitchen counter, soft morning sunlight, clean and organized pantry aesthetic, muted earth tones, Sri Ram Super Market premium collection." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6Z8wQD2oJXmRSXWc0tfZp1Ji0wjzimxVe_8ncp-IYS2Xk2AWhdNAhp3fJegnJCt07I42HZzj7rYfpDLaKmG5w_w_AI-ETNtaW7wfFA7AcyVVvp13s-IAbofc3y4qh_41j60YxC-hKi5mZIhIe4Y7U_QOlAtYgc7KIBvMsUoFLRRG_JxG2X9SJnEL9PHXulaXIGK0MXjuJlW51i625k2lRlRsTy5FbnWDohf2j9eAoV1khH8dM3I6aiIFOBagKl02NV5JXsTcsPRw"/>
+<button class="absolute top-2 right-2 p-1.5 bg-white/80 backdrop-blur rounded-full text-error">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<div class="p-3">
+<h5 class="text-label-md text-on-surface truncate">Organic Almond Milk</h5>
+<div class="flex items-center justify-between mt-2">
+<span class="font-bold text-primary">₹245.00</span>
+<button class="bg-primary-container/10 text-primary p-1 rounded-lg">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 (Hidden on mobile for bento feel) -->
+<div class="hidden md:block bg-surface border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="aspect-square relative group">
+<img class="w-full h-full object-cover" data-alt="Bowl of exotic dragon fruit and kiwi slices, vibrant colors, minimalist dark wood background, high-key lighting, macro food photography showing texture and freshness, Sri Ram Super Market fresh produce." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa3BTQ0V4h4LhaarR2FKtUNRYCbDlPiQgzRg8uSat-mdtE6KKiTYDTXzDUidN2ZtlA40N-wsYTfpLYcIr7dvgOEpMKrDwaPh78HWY0pUhZU13YpN9eHplwRo2driUluYnGif4IslEyxdMjqAqIlitqv93yGjm01CaZU3AfmicNaWre_--cEKQO5MAkEeLpGen5WdOh1q9fcS0-fY3iaFXiopTPKdF4GRbEI_CKWbkI9NCjNHUqeO2FO76pNkdwZn8Ujo3vJ2YzTyI"/>
+<button class="absolute top-2 right-2 p-1.5 bg-white/80 backdrop-blur rounded-full text-error">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<div class="p-3">
+<h5 class="text-label-md text-on-surface truncate">Exotic Fruit Medley</h5>
+<div class="flex items-center justify-between mt-2">
+<span class="font-bold text-primary">₹450.00</span>
+<button class="bg-primary-container/10 text-primary p-1 rounded-lg">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 4 (Hidden on mobile) -->
+<div class="hidden md:block bg-surface border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="aspect-square relative group">
+<img class="w-full h-full object-cover" data-alt="A jar of premium stone-ground peanut butter next to whole peanuts on a rustic linen cloth, soft-focus kitchen background, warm and dependable branding, Sri Ram Super Market quality pantry items." src="https://lh3.googleusercontent.com/aida-public/AB6AXuArk9X8yqbuVGsW95gcAvRRj0ZOdSh_Rj3CDdrpkABKeYunG4KLTTFdNjuCjK6xSh0ElYjY9qiMno_yKRCUyO-E-BScP8VW-cnx6QOQLuE9Y5ZGIILCI55Ey94WuqNNTTKSbnN79QXnj37X15KFr55sqqCcLf_e_B9305V29fPIbhT8I5Py_Tghqx80wbLS30U7waDWcuU5R9Sm_HUriCpIhgJaPUIaeEpGo-YTzafvSfguXZ10clOat1_Yq3Hfih7J9EMTkOCiDxU"/>
+<button class="absolute top-2 right-2 p-1.5 bg-white/80 backdrop-blur rounded-full text-error">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<div class="p-3">
+<h5 class="text-label-md text-on-surface truncate">Creamy Peanut Butter</h5>
+<div class="flex items-center justify-between mt-2">
+<span class="font-bold text-primary">₹180.00</span>
+<button class="bg-primary-container/10 text-primary p-1 rounded-lg">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Addresses & Payments Section -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Saved Addresses -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-5 space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md">Saved Addresses</h3>
+<button class="text-primary font-bold text-label-md">Add New</button>
+</div>
+<div class="p-3 bg-surface border-2 border-primary rounded-lg relative">
+<div class="flex justify-between items-start">
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-primary">home</span>
+<div>
+<h5 class="font-label-md text-on-surface">Home</h5>
+<p class="text-label-sm text-on-surface-variant max-w-[180px]">
+                                            Plot 12, HSR Layout, Sector 4, Bangalore - 560102
+                                        </p>
+</div>
+</div>
+<span class="bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded text-[10px] font-bold uppercase">Default</span>
+</div>
+</div>
+</div>
+<!-- Payment Methods -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-5 space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md">Payment Methods</h3>
+<button class="text-primary font-bold text-label-md">Add New</button>
+</div>
+<div class="p-3 bg-surface border border-outline-variant rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-6 bg-inverse-surface rounded flex items-center justify-center">
+<div class="w-6 h-4 bg-white/20 rounded-sm"></div>
+</div>
+<div>
+<h5 class="font-label-md text-on-surface">HDFC Credit Card</h5>
+<p class="text-label-sm text-on-surface-variant">Ending in •••• 4492</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 bg-surface/90 backdrop-blur-lg shadow-[0_-4px_12px_rgba(0,0,0,0.05)] rounded-t-xl">
+<div class="flex justify-around items-center h-20 px-2 pb-2">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">category</span>
+<span class="font-label-sm text-label-sm">Categories</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-sm text-label-sm">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">shopping_basket</span>
+<span class="font-label-sm text-label-sm">Cart</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</div>
+</nav>
+<!-- Footer (Desktop Only) -->
+<footer class="hidden md:block w-full pt-lg pb-xl bg-surface-container-highest border-t border-outline-variant">
+<div class="max-w-screen-xl mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="space-y-4">
+<h4 class="font-headline-md text-headline-md text-on-surface">Sri Ram Super Market</h4>
+<p class="text-label-md text-on-surface-variant">© 2024 Sri Ram Super Market. Delivering Freshness Daily.</p>
+</div>
+<div class="space-y-2">
+<h5 class="font-bold text-on-surface mb-4">Company</h5>
+<a class="block text-on-surface-variant hover:text-primary transition-colors text-label-md" href="#">About Us</a>
+<a class="block text-on-surface-variant hover:text-primary transition-colors text-label-md" href="#">Store Locator</a>
+<a class="block text-on-surface-variant hover:text-primary transition-colors text-label-md" href="#">Careers</a>
+</div>
+<div class="space-y-2">
+<h5 class="font-bold text-on-surface mb-4">Support</h5>
+<a class="block text-on-surface-variant hover:text-primary transition-colors text-label-md" href="#">Help Center</a>
+<a class="block text-on-surface-variant hover:text-primary transition-colors text-label-md" href="#">Privacy Policy</a>
+<a class="block text-on-surface-variant hover:text-primary transition-colors text-label-md" href="#">Terms of Service</a>
+</div>
+<div class="space-y-4">
+<h5 class="font-bold text-on-surface mb-4">Download App</h5>
+<div class="flex gap-2">
+<div class="w-32 h-10 bg-black rounded-lg flex items-center justify-center text-white text-xs">App Store</div>
+<div class="w-32 h-10 bg-black rounded-lg flex items-center justify-center text-white text-xs">Google Play</div>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Simple micro-interaction for cards
+        document.querySelectorAll('.active\\:scale-95').forEach(button => {
+            button.addEventListener('touchstart', () => button.style.transform = 'scale(0.95)');
+            button.addEventListener('touchend', () => button.style.transform = 'scale(1)');
+        });
+    </script>
+</body></html>
